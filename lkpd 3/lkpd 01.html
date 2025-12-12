@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>latihan 01</title>
+</head>
+<body style="background-color: darkgreen;">
+    <center>
+        <h1>Menghitung Jumlah berat</h1><br>
+        <input type="number" id="berat" placeholder="berat (kg)"><br>
+        <button type="button" onclick="hitungharga()">hitung harga</button>
+        <p id="hasil"></p>
+        <script>
+            function hitungharga(){
+                let  berat = parseInt(document.getElementById("berat").value || 0)  
+
+                harga_asli = berat * 10 * 500
+                diskon = 0.05 * harga_asli
+                harga_setelahdiskon = harga_asli - diskon
+                if (berat == ""){
+                    alert ("berat harus diisi");
+                    return false
+                }
+                document.getElementById("hasil").innerHTML = "harga " + berat + "kg jeruk ialah: " + harga_asli + "<br> diskon = " + diskon + "<br> harga setelah diskon "
+                 + harga_setelahdiskon
+            }
+        </script>
+    </center>
+</body>
+</html>

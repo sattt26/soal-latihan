@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <center>
+    <h1>Waktu menambah 1 detik</h1>
+
+    <label>Jam</label>
+    <input type="number" id="jam" placeholder="masukan jam"> <br><br>
+
+    <label>Menit</label>
+    <input type="number" id="menit" placeholder="masukan menit"> <br><br>
+
+    <label>Masukan detik</label>
+    <input type="number" id="detik" placeholder="masukan detik"> <br><br>
+
+    <button onclick="PENCETT()">Hitung</button>
+    <p id="hasil"></p>
+
+    <script>
+        function PENCETT(){
+            let jam = parseInt(document.getElementById("jam").value || 0);
+            let menit = parseInt(document.getElementById("menit").value || 0);
+            let detik = parseInt(document.getElementById("detik").value || 0) +1;
+
+            jam = jam % 24
+
+                if (detik == 60){
+                    detik = 0 
+                    menit = menit + 1
+                }
+
+                if (menit == 60) {
+                    menit = 0
+                    jam = jam + 1
+                }
+
+                if (jam == 24) {
+                    jam = 0
+                }
+                
+                document.getElementById("hasil").innerHTML=` jam ${jam} menit ${menit} detik ${detik}`;
+        }
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>latihan satu</title>
+</head>
+<body style="background-color: cadetblue;">
+    <center>
+    <form>
+        Nama: <input type="text" id="namaInput"><br><br>
+        Gaji Pokok: <input type="number" id="gajiInput"><br><br>
+        <button type="button" onclick="hitungGaji()">Hitung Gaji Bersih</button>
+    </form>
+    <h3>Hasil:</h3>
+    <p id="nama"></p>
+    <p id="pjk"></p>
+    <p id="tunj"></p>
+    <p id="gaji_bersih"></p>
+
+    <script>
+        function hitungGaji() {
+            let nama = document.getElementById("namaInput").value;
+            let gaji_pokok = parseFloat(document.getElementById("gajiInput").value);
+            
+            let tunj = (0.2 * gaji_pokok);
+            let pjk = (0.15 * (gaji_pokok + tunj));
+            let gaji_bersih = (gaji_pokok + tunj - pjk);
+
+            document.getElementById("nama").innerHTML = "Nama: " + nama;
+            document.getElementById("pjk").innerHTML = "Pajak: " + pjk;
+            document.getElementById("tunj").innerHTML = "Tunjangan: " + tunj;
+            document.getElementById("gaji_bersih").innerHTML = "Gaji Bersih: " + gaji_bersih;
+        }
+    </script>
+    </center>
+    
+</body>
+</html>

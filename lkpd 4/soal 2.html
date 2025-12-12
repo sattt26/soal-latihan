@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>soal 2</title>
+</head>
+<body>
+    <center>
+       <h1>Kode Karyawan</h1> 
+
+       <input type="number" id="kode" placeholder="Masukkan Kode Pegaway"><br><br>
+       <button onclick="KodePegawai()">Proseskan</button><br>
+       <p id ="hasil"></p>
+ 
+       <script>
+          function KodePegawai () {
+            let kode = (document.getElementById("kode").value || 0)
+             
+            let gol = Math.floor (kode/10000000000);
+            let dd = Math.floor (kode/100000000) % 100;
+            let mm = Math.floor (kode / 1000000) % 100
+               let yyyy = Math.floor (kode / 1000) % 10000
+            let nn = Math.floor (kode % 100)
+            
+            switch (mm) {
+                case 1:
+                    mm = "Januari"
+                    break
+                case 2:
+                    mm = "Februari"
+                    break
+                case 3:
+                    mm = "Maret"
+                    break
+                case 4:
+                    mm = "April"
+                    break
+                case 5:
+                    mm = "Mei"
+                    break
+                case 6:
+                    mm = "Juni"
+                    break
+                case 7:
+                    mm = "Juli"
+                    break
+                case 8:
+                    mm = "Agustus"
+                    break
+                case 9:
+                    mm = "September"
+                    break
+                case 10:
+                    mm = "Oktober"
+                    break
+                case 11:
+                    mm = "November"
+                    break
+                case 12:
+                    mm = "Desember"
+                    break
+                default:
+                    mm = "Tidak Valid"
+                    break
+
+            }
+
+
+            document.getElementById("hasil").innerHTML = "Anda termasuk golongan: " + gol + "<br> Anda lahir pada: " + dd + mm + yyyy + "<br> Nomor urut anda: " + nn
+        }
+
+
+
+          
+
+       </script>
+
+    </center>
+</body>
+</html>

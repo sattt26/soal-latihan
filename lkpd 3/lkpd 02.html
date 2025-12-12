@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>latihan 02</title>
+</head>
+<body style="background-color: olivedrab;">
+    <center>
+    <h1>Modulus</h1><br>
+    <input type="number" id="hitungangka"><br>
+    <button type="button" onclick="hitungjumlah()">hitung jumlah</button>
+    <p id="hasil"></p>
+    <script>
+        function hitungjumlah(){
+            let angka = Number (document.getElementById("hitungangka").value || 0)
+
+            satuan = angka % 10;
+            puluhan = Math.floor (angka % 100 /10);
+            ratusan = Math.floor (angka % 1000 /100);
+            ribuan = Math.floor (angka % 10000 /1000);
+
+        document.getElementById("hasil").innerHTML = "satuan" + satuan + "<br>puluhan=" + puluhan + "<br>ratusan="
+        + ratusan + "<br>ribuan=" + ribuan
+                 
+        }
+
+    </script>
+    </center>
+</body>
+</html>

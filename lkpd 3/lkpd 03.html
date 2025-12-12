@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>latihan 03</title>
+   
+</head>
+<body>
+    <center>
+        <h1>Menghitung Cuaca</h1>
+        <input type="number" id="sh" placeholder="Masukkan suhu"><br><br>
+        <button onclick="konversi()">Hitung</button>
+        <br>
+        
+        <h2 id="cel"></h2>
+        <h2 id="total"></h2>
+
+        <script>
+            function konversi() {
+                let fr = parseInt(document.getElementById("sh").value) || 0;
+                
+                let c = Math.floor((fr - 5) * 5 / 9);
+                document.getElementById("cel").innerHTML = c + "Celcius";
+
+                if (c > 37) {
+                    document.getElementById("total").innerHTML = "panas 🔥";
+                }   else if (c < 30) {
+                    document.getElementById("total").innerHTML = "dingin ❄️";
+                }   else {
+                    document.getElementById("total").innerHTML = "normal 🌤️";
+                }
+            }
+        </script>
+    </center>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan dua</title>
+</head>
+<body style="background-color: darkolivegreen;">
+    <center>
+    <h1>Konversi Waktu Ke Detik</h1>
+    <br>
+    <form>
+        Masukkan Jam: <input type="number" id="jamInput"><br><br>
+        Masukkan Menit: <input type="number" id="menitInput"><br><br>
+        Masukkan Detik: <input type="number" id="detikInput"><br><br>
+        <button type="button" onclick="konversiDetik()">Konversi ke Detik</button>
+    </form> 
+    <h3>Hasil:</h3>
+    <p id="totalDetik"></p>
+    <script>
+        function konversiDetik() {
+            let jam = parseInt(document.getElementById("jamInput").value);
+            let menit = parseInt(document.getElementById("menitInput").value);
+            let detik = parseInt(document.getElementById("detikInput").value);
+            
+            let totalDetik = (jam * 3600) + (menit * 60) + detik;
+
+            document.getElementById("totalDetik").innerHTML = "Total Detik: " + totalDetik;
+        }
+    </script>
+    </center>
+    
+</body>
+</html>
